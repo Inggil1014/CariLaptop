@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CariLaptop – Rekomendasi Laptop Sesuai Budget dan Kebutuhan</title>
+  <meta name="description"
+    content="CariLaptop membantu kamu menemukan laptop baru atau bekas yang sesuai budget dan kebutuhan, lengkap dengan perbandingan dan link marketplace.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    #herobg {
+      background-image: url("https://i.pinimg.com/1200x/74/20/ec/7420ecfd326feae011a37fe7961a251a.jpg");
+      background-size: cover;
+      background-position: center 35%
+    }
+
+    #hero {
+      -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      mask-image: linear-gradient(to bottom, #000 55%, transparent);
+      will-change: opacity, transform
+    }
+  </style>
+  <style type="text/tailwindcss">
+    :root{color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;@apply bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased}
+.wrap{@apply relative z-10 max-w-3xl mx-auto px-4 pt-[15rem] pb-12}
+h1{@apply text-5xl sm:text-6xl font-extrabold tracking-tight leading-none text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]}
+.sub{@apply mt-3 text-white/90 text-sm sm:text-base max-w-xl leading-relaxed drop-shadow-[0_1px_8px_rgba(0,0,0,0.45)]}
+h2{@apply text-base font-bold mb-3 flex items-center gap-2 text-slate-900 dark:text-slate-100}
+.card{@apply bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 mb-5 shadow-sm}
+.chips{@apply flex flex-wrap gap-2}
+.chip{@apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-slate-500 dark:hover:border-slate-500 transition cursor-pointer}
+.chip.on{@apply bg-slate-900 dark:bg-blue-600 border-slate-900 dark:border-blue-600 text-white shadow-sm}
+.btn{@apply mt-5 w-full sm:w-auto px-6 py-3 rounded-xl font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] shadow-sm transition cursor-pointer}
+.btn-sec{@apply w-full sm:w-auto px-5 py-3 rounded-xl font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 active:scale-[0.98] transition cursor-pointer}
+.hint{@apply text-sm text-slate-500 dark:text-slate-400 mt-3}
+label{@apply block text-sm font-medium text-slate-600 dark:text-slate-300}
+input,textarea,select{@apply w-full mt-1 mb-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600}
+.rg{@apply grid sm:grid-cols-2 gap-4}
+.res{@apply grid grid-cols-1 gap-3}
+.rec{@apply min-w-0 w-full rounded-2xl border border-slate-200 dark:border-slate-800 p-4 bg-white dark:bg-slate-900}
+.rec.top{@apply border-2 border-blue-600/80 dark:border-blue-500/70 bg-blue-50/30 dark:bg-blue-950/20 p-5 shadow-sm}
+.item{@apply grid grid-cols-[auto_1fr] sm:grid-cols-[auto_1fr_auto] gap-4 items-center}
+.item > div{@apply min-w-0}
+.rank{@apply h-9 w-9 rounded-full grid place-items-center font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300}
+.rec.top .rank{@apply bg-blue-600 text-white}
+.item h3{@apply font-bold text-slate-900 dark:text-white}
+.rec.top .item h3{@apply text-lg}
+.meta{@apply text-sm text-slate-500 dark:text-slate-400}
+.score{@apply col-span-2 sm:col-span-1 flex sm:flex-col items-baseline sm:items-center gap-2 sm:gap-0}
+.score b{@apply text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 leading-none}
+.bar{@apply h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden mt-3}
+.bar i{@apply block h-full rounded-full bg-emerald-500}
+.why{@apply text-sm mt-2.5}
+.tag{@apply inline-block bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700 rounded-md px-2 py-0.5 text-xs font-medium mr-1 mt-1}
+.note{@apply mt-3 rounded-lg bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-200 border border-amber-200 dark:border-amber-900 px-3 py-2 text-sm}
+.empty{@apply text-center text-slate-500}
+.mp{@apply inline-flex items-center gap-1 text-xs font-semibold px-3 py-1.5 rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 hover:border-blue-600 hover:bg-blue-600 hover:text-white transition no-underline}
+.card-foot{@apply min-w-0 mt-3.5 pt-3 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5}
+.mp-grp{@apply min-w-0 flex flex-wrap items-center gap-1.5}
+.act-grp{@apply flex items-center gap-1.5 sm:pl-3 sm:border-l sm:border-slate-200/80 dark:sm:border-slate-800 shrink-0}
+.act-btn{@apply inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 transition cursor-pointer}
+.act-btn.on{@apply bg-blue-600 border-blue-600 text-white shadow-sm hover:bg-blue-700 hover:text-white}
+.ic{display:inline-block;vertical-align:middle;flex-shrink:0}
+.cbtn{@apply px-4 py-1.5 rounded-full text-sm font-semibold bg-white/15 hover:bg-white/25 text-white transition}
+.rec.mini{@apply p-3 transition hover:border-slate-300 dark:hover:border-slate-700 hover:shadow-sm}
+.mrow{@apply flex items-center gap-3 cursor-default min-w-0}
+.mrow .rank{@apply h-7 w-7 text-sm shrink-0}
+.mname{@apply flex-1 min-w-0 truncate text-sm}
+.mscore{@apply text-emerald-600 dark:text-emerald-400 text-sm shrink-0}
+.mdet{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.mdin{overflow:hidden;min-height:0;min-width:0}
+.rec.mini:hover .mdet,.rec.mini.open .mdet{grid-template-rows:1fr}
+.tag.w{@apply bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200}
+.tblw{@apply overflow-x-auto}
+table{@apply w-full text-sm}
+th,td{@apply border-b border-slate-200 dark:border-slate-800 px-2 py-2 text-left whitespace-nowrap}
+th{@apply font-semibold text-slate-500}
+footer{@apply text-center text-xs text-slate-500 mt-8}
+.pw{@apply absolute top-4 left-4 z-40 flex items-center gap-2}
+.authbtn{@apply bg-white/90 backdrop-blur text-slate-800 text-sm font-semibold px-4 py-2 rounded-full shadow-md hover:bg-white active:scale-95 transition}
+.pbtn{@apply block rounded-full p-0.5 bg-white/85 shadow-md ring-1 ring-white/60 hover:scale-105 transition}
+.av{@apply h-11 w-11 overflow-hidden rounded-full bg-slate-900 dark:bg-blue-600 text-white grid place-items-center font-bold text-lg}
+#scrim{@apply fixed inset-0 z-50 bg-black/35 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300}
+#scrim.open{@apply opacity-100 pointer-events-auto}
+#drawer{@apply fixed top-0 left-0 z-[55] h-full w-72 max-w-[85vw] bg-white dark:bg-slate-900 shadow-2xl -translate-x-full transition-transform duration-300 p-4 pt-5 flex flex-col gap-4}
+#drawer.open{@apply translate-x-0}
+.dhead{@apply flex items-center gap-3 pb-4 border-b border-slate-200 dark:border-slate-800}
+.menu{@apply flex flex-col gap-1}
+.menu button{@apply flex items-center gap-2.5 w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition}
+.menu .danger{@apply mt-2 border-t border-slate-200 dark:border-slate-800 rounded-t-none text-red-600 dark:text-red-400}
+.gbtn{@apply w-full flex items-center justify-center gap-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-2.5 font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition}
+.sep{@apply flex items-center gap-3 my-4 text-xs text-slate-400}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+.stp{position:absolute;top:.25rem;bottom:0;right:.45rem;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stp button{@apply w-6 h-4 text-[9px] leading-none rounded bg-slate-200 dark:bg-slate-700 hover:bg-blue-600 hover:text-white transition select-none}
+.eye{position:absolute;right:.5rem;top:.25rem;bottom:0;display:flex;align-items:center;@apply text-slate-500 hover:text-blue-600 transition px-1}
+#dclose{@apply absolute top-3 right-4 text-2xl text-slate-400 hover:text-slate-600}
+#modal{@apply fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center p-4 z-[60]}
+.mbox{@apply relative w-full max-w-md max-h-[85vh] overflow-auto rounded-2xl bg-white dark:bg-slate-900 p-6 shadow-2xl}
+.x{@apply absolute top-3 right-4 text-2xl text-slate-400 hover:text-slate-600}
+.hi{@apply rounded-xl border border-slate-200 dark:border-slate-700 p-3 mb-3 text-sm}
+.link{@apply text-blue-600 dark:text-blue-400 underline}
+.err{@apply text-red-600 dark:text-red-400 text-sm min-h-[1.25rem]}
+</style>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+
+<body>
+  <div id="hero" class="fixed inset-x-0 top-0 h-[22rem] z-0 pointer-events-none">
+    <div id="herobg" class="absolute inset-0"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-900/50 to-transparent"></div>
+    <div class="absolute inset-x-0 top-16 sm:top-14">
+      <div class="max-w-3xl mx-auto px-4 text-white">
+        <h1>CariLaptop</h1>
+        <p class="sub">Bingung pilih laptop? Atur budget dan kebutuhanmu, biar sistem kami hitung skor kecocokan terbaik
+          untukmu.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pw" id="pw"><button class="pbtn" id="pbtn" aria-label="Profil"><span class="av"
+        id="av">G</span></button><button class="authbtn" id="authbtn" data-a="login">Masuk / Daftar</button></div>
+  <div id="scrim"></div>
+  <aside id="drawer"><button id="dclose" aria-label="Tutup">×</button>
+    <div class="dhead"><span class="av" id="av2">G</span>
+      <div>
+        <div class="font-bold" id="dname">Guest</div>
+        <div class="meta" id="dsub">Belum login</div>
+      </div>
+    </div>
+    <div class="menu" id="menu"></div>
+  </aside>
+  <div class="wrap">
+
+    <div class="card">
+      <h2>1. Kondisi dan rentang harga</h2>
+      <div class="chips mb-3" id="kond"></div>
+      <div class="hint mb-3" id="kondhint" style="margin-top:0"></div>
+      <div class="rg">
+        <div><label for="min">Harga minimal (Rp)</label>
+          <div class="relative"><input id="min" type="text" inputmode="numeric" autocomplete="off"
+              placeholder="contoh: 5.000.000" style="margin-bottom:0;padding-right:2.6rem">
+            <div class="stp"><button type="button" data-step="min" data-d="1"
+                aria-label="Naikkan harga">▲</button><button type="button" data-step="min" data-d="-1"
+                aria-label="Turunkan harga">▼</button></div>
+          </div>
+        </div>
+        <div><label for="max">Harga maksimal (Rp)</label>
+          <div class="relative"><input id="max" type="text" inputmode="numeric" autocomplete="off"
+              placeholder="contoh: 8.000.000" style="margin-bottom:0;padding-right:2.6rem">
+            <div class="stp"><button type="button" data-step="max" data-d="1"
+                aria-label="Naikkan harga">▲</button><button type="button" data-step="max" data-d="-1"
+                aria-label="Turunkan harga">▼</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="hint">Ketik dalam Rupiah, titik ribuan muncul otomatis. Boleh isi maksimal saja (misalnya
+        8.000.000), minimal saja, atau keduanya. Kosongkan keduanya untuk semua harga. Jika minimal dan maksimal sama,
+        sistem mencari harga di sekitar angka itu (±10%). Laptop yang sedikit di atas maksimal tetap bisa muncul dengan
+        catatan.</div>
+    </div>
+    <div class="card">
+      <h2>2. Kebutuhan utama (boleh lebih dari satu)</h2>
+      <div class="chips" id="butuh"></div>
+      <h2 style="margin-top:1.25rem">3. Sistem operasi</h2>
+      <div class="chips" id="osc"></div>
+      <div class="mt-5 flex flex-wrap items-center gap-2.5">
+        <button class="btn" id="go" style="margin-top:0">Cari rekomendasi</button>
+        <button type="button" class="btn-sec" id="rst">Reset</button>
+      </div>
+      <div class="err mt-3" id="err"></div>
+    </div>
+
+    <div id="out"></div>
+
+    <div id="modal">
+      <div class="mbox"><button class="x" id="mx" aria-label="Tutup">×</button>
+        <div id="mbody"></div>
+      </div>
+    </div>
+    <div id="cmpbar" style="display:none" class="fixed bottom-4 inset-x-0 z-40 justify-center px-4">
+      <div class="flex items-center gap-2 rounded-full bg-slate-900 text-white shadow-2xl pl-5 pr-2 py-2 text-sm"><span
+          id="cmpt"></span><button class="cbtn" data-a="cmpgo">Lihat perbandingan</button><button class="cbtn"
+          data-a="cmpclr">Kosongkan</button></div>
+    </div>
+    <footer>Model dan spesifikasi mengacu pada lini produk resmi; harga adalah estimasi dan bisa berbeda di toko (harga
+      laptop 2026 cukup fluktuatif). Skor 1-10 adalah penilaian subjektif. Metode: weighted scoring.</footer>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
